@@ -79,6 +79,9 @@
     --wa-cta-sec-bg: rgba(255, 255, 255, 0.05);
     --wa-cta-sec-border: rgba(255, 255, 255, 0.14);
     --wa-cta-sec-text: #d1d5db;
+    --wa-comp-bg: #152026;
+    --wa-comp-input: #202c33;
+    --wa-comp-text: #8696a0;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -145,6 +148,9 @@
     --wa-cta-sec-bg: #f8fafc;
     --wa-cta-sec-border: rgba(15, 23, 42, 0.12);
     --wa-cta-sec-text: #334155;
+    --wa-comp-bg: #f6f6f6;
+    --wa-comp-input: #ffffff;
+    --wa-comp-text: #667781;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -659,6 +665,7 @@
   .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
   .p-actions .btn { padding: 8.5px 10px; font-size: 11.5px; }
 
+  /* Messages & Reviews Container */
   .view-container {
     max-width: 760px;
     margin: 0 auto;
@@ -713,8 +720,8 @@
   .wa-pill.active { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
   .wa-chat {
     padding: 20px 18px;
-    min-height: 460px;
-    max-height: 62vh;
+    min-height: 385px;
+    max-height: 56vh;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -767,12 +774,72 @@
   .wa-cta.secondary:hover:not(:disabled) { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-text); }
   .wa-cta:disabled { opacity: 0.38; cursor: default; }
 
+  /* Subtle Anchored Bottom Composer Bar */
+  .wa-composer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    background: var(--wa-comp-bg);
+    border-top: 1px solid var(--border);
+  }
+  .wa-comp-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--wa-comp-text);
+    background: transparent;
+    border: 1px solid transparent;
+    flex-shrink: 0;
+  }
+  .wa-comp-pill {
+    flex: 1;
+    background: var(--wa-comp-input);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-size: 12.5px;
+    color: var(--wa-comp-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    user-select: none;
+  }
+  .wa-comp-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--emerald-text);
+    background: var(--emerald-bg);
+    border: 1px solid var(--emerald-border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .wa-comp-send {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--emerald-bg);
+    border: 1px solid var(--emerald-border);
+    color: var(--emerald-text);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    opacity: 0.65;
+  }
+
   .typing-dots { display: inline-flex; gap: 4px; padding: 4px 2px; }
   .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--wa-meta); animation: bounceDot 1.1s infinite ease-in-out; }
   .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
   .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
   @keyframes bounceDot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
 
+  /* Google Review Screen */
   .g-surface { position: relative; background: #ffffff; color: #0b0c0e; padding: 24px 22px; overflow: hidden; }
   .g-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #eef0f4; }
   .g-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #2563eb; }
@@ -781,17 +848,69 @@
   .g-score { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
   .g-stars-mini { color: #f59e0b; font-size: 13px; letter-spacing: 1px; margin-top: 3px; }
   .g-count { font-size: 11.5px; color: #64748b; }
-  .star-picker { display: flex; justify-content: center; gap: 8px; margin: 14px 0 16px; }
+  .g-reviewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+  .g-reviewer-bar strong { color: #0b0c0e; }
+  .star-picker { display: flex; justify-content: center; gap: 8px; margin: 10px 0 14px; }
   .star-btn { font-size: 36px; background: none; border: none; cursor: pointer; color: #e2e8f0; transition: transform 0.2s var(--ease), color 0.15s ease; padding: 2px; }
-  .star-btn:hover { transform: scale(1.16); }
+  .star-btn:hover:not(:disabled) { transform: scale(1.16); }
   .star-btn.lit { color: #f59e0b; }
+  .star-btn:disabled { cursor: default; }
   .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
   .g-chip { border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
   .g-chip.selected { background: #0b0c0e; border-color: #0b0c0e; color: #ffffff; }
+  .g-chip:disabled { opacity: 0.6; cursor: default; }
   .g-textarea { width: 100%; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 13px; color: #0b0c0e; resize: none; outline: none; margin-bottom: 12px; }
   .g-textarea:focus { border-color: #2563eb; background: #fff; }
-  .g-post { width: 100%; background: #0b0c0e; color: #fff; border: none; border-radius: 12px; padding: 13px; font-family: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s ease; }
-  .g-post:hover { background: #1e293b; transform: translateY(-1px); }
+  .g-textarea:disabled { opacity: 0.6; }
+  .g-post {
+    width: 100%;
+    background: #0b0c0e;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s var(--ease), background 0.2s ease;
+  }
+  .g-post:hover:not(:disabled) { background: #1e293b; transform: translateY(-1px); }
+  .g-post.posted {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid rgba(5, 150, 105, 0.32);
+    cursor: default;
+  }
+  .g-next-wrap {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .g-next-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .g-next-btn:hover { color: #0b0c0e; background: #f1f5f9; }
   .g-review-row { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1f5f9; font-size: 12.5px; animation: msgIn 0.35s var(--ease) both; }
 
   .spark { position: absolute; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 25; animation: sparkFly 0.85s var(--ease) forwards; }
@@ -904,6 +1023,10 @@ const state = {
   ratingSum: 42 * 4.6,
   selectedStars: 5,
   selectedTags: ['Zero wait time', 'Painless & caring'],
+  guestReviewer: null,
+  guestPosted: false,
+  guestPool: ['Sneha Kulkarni', 'Vikram Deshmukh', 'Meera Nair', 'Arjun Reddy', 'Divya Menon'],
+  guestIdx: 0,
   patients: [
     { id: 1, name: 'Priya Sharma', phone: '+91 98490 11204', slot: 'Tomorrow, 10:30 AM', visit: 'Dental Follow-up', status: 'reminded' },
     { id: 2, name: 'Rahul Verma', phone: '+91 90001 44582', slot: 'Tomorrow, 12:00 PM', visit: 'Scaling & Polish', status: 'confirmed' },
@@ -992,6 +1115,8 @@ function setTab(tab) {
 
 function openPatientThread(id) {
   state.activePatientId = id;
+  state.guestReviewer = null;
+  state.guestPosted = false;
   setTab('wa');
 }
 
@@ -1005,8 +1130,11 @@ function runAutoTour() {
   if (state.tourRunning) { stopTour(); showToast('Auto-demo stopped.'); render(); return; }
   stopTour();
   state.tourRunning = true;
+  state.guestReviewer = null;
+  state.guestPosted = false;
+  const target = state.patients.find(p => p.status !== 'reviewed') || state.patients[0];
+  if (target.status === 'reviewed') target.status = 'pending';
   render();
-  const target = state.patients.find(p => p.id === 3) || state.patients[0];
   showToast('Step 1/3 — Sending automated 24h WhatsApp reminder...');
   tourTimers.push(setTimeout(() => { sendReminder(target.id); setTab('wa'); }, 600));
   tourTimers.push(setTimeout(() => {
@@ -1045,6 +1173,8 @@ function addPatient(e) {
     status: 'pending'
   });
   state.activePatientId = id;
+  state.guestReviewer = null;
+  state.guestPosted = false;
   showToast(`${name} added to queue.`);
   render();
 }
@@ -1079,6 +1209,8 @@ function sendReviewLink(id, ev) {
   if (!p) return;
   if (p.status !== 'reviewed') p.status = 'completed';
   state.activePatientId = id;
+  state.guestReviewer = null;
+  state.guestPosted = false;
   if (!state.messages[id]) state.messages[id] = [];
   state.messages[id].push({
     id: 'rev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -1103,6 +1235,8 @@ function handleWaButton(patientId, msgId, action) {
   if (action === 'openReview') {
     msg.handled = true;
     state.activePatientId = patientId;
+    state.guestReviewer = null;
+    state.guestPosted = false;
     setTab('review');
     return;
   }
@@ -1163,15 +1297,43 @@ function celebrateReview() {
   }
 }
 
-function submitReview() {
+function getReviewContext() {
+  if (state.guestReviewer) {
+    return { name: state.guestReviewer, posted: state.guestPosted, patient: null };
+  }
   const p = state.patients.find(x => x.id === state.activePatientId) || state.patients[0];
+  return { name: p ? p.name : 'Verified Patient', posted: !!(p && p.status === 'reviewed'), patient: p };
+}
+
+function switchNextReviewer() {
+  const unreviewed = state.patients.find(p => p.status !== 'reviewed' && p.id !== state.activePatientId);
+  if (unreviewed) {
+    state.activePatientId = unreviewed.id;
+    state.guestReviewer = null;
+    state.guestPosted = false;
+  } else {
+    state.guestReviewer = state.guestPool[state.guestIdx % state.guestPool.length];
+    state.guestIdx += 1;
+    state.guestPosted = false;
+  }
+  state.selectedStars = 5;
+  render();
+}
+
+function submitReview() {
+  const ctx = getReviewContext();
+  if (ctx.posted) return;
+
   const noteEl = document.getElementById('revNote');
   const note = (noteEl && noteEl.value.trim()) || (state.selectedTags.join(' · ') + '. Highly recommend ' + state.clinicName + '.');
   state.reviewCount += 1;
   state.ratingSum += state.selectedStars;
-  if (p) p.status = 'reviewed';
-  state.reviews.unshift({ author: p ? p.name : 'Verified Patient', stars: state.selectedStars, text: note, time: 'Just now' });
-  showToast(`New ${state.selectedStars}★ Google Review posted for ${state.clinicName}.`);
+
+  if (ctx.patient) ctx.patient.status = 'reviewed';
+  else state.guestPosted = true;
+
+  state.reviews.unshift({ author: ctx.name, stars: state.selectedStars, text: note, time: 'Just now' });
+  showToast(`New ${state.selectedStars}★ Google Review posted by ${ctx.name}.`);
   render();
   requestAnimationFrame(celebrateReview);
 }
@@ -1334,6 +1496,12 @@ function renderDesk() {
 function renderWhatsApp() {
   const active = state.patients.find(p => p.id === state.activePatientId) || state.patients[0];
   const msgs = (active && state.messages[active.id]) || [];
+  const hasPendingAction = msgs.some(m => m.buttons && !m.handled);
+  const composerHint = hasPendingAction
+    ? 'Tap an interactive button above to reply...'
+    : msgs.length === 0
+      ? 'Send a 24h reminder to start this patient thread...'
+      : 'Automated workflow active — replies sync live with Overview';
 
   return `
     <div class="view-container">
@@ -1350,7 +1518,7 @@ function renderWhatsApp() {
 
       <div class="wa-switcher">
         ${state.patients.map(p => `
-          <button class="wa-pill ${active && p.id === active.id ? 'active' : ''}" onclick="state.activePatientId=${p.id};render();scrollChatBottom()">
+          <button class="wa-pill ${active && p.id === active.id ? 'active' : ''}" onclick="state.activePatientId=${p.id};state.guestReviewer=null;state.guestPosted=false;render();scrollChatBottom()">
             ${esc(p.name)}
           </button>
         `).join('')}
@@ -1385,6 +1553,19 @@ function renderWhatsApp() {
           <div class="bubble clinic"><div class="typing-dots"><span></span><span></span><span></span></div></div>
         ` : ''}
       </div>
+
+      <div class="wa-composer" aria-hidden="true">
+        <div class="wa-comp-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="wa-comp-pill">
+          <span>${composerHint}</span>
+          <span class="wa-comp-badge">1-Tap Bot</span>
+        </div>
+        <div class="wa-comp-send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
+      </div>
     </div>
   `;
 }
@@ -1392,6 +1573,8 @@ function renderWhatsApp() {
 function renderReview() {
   const avg = (state.ratingSum / state.reviewCount).toFixed(1);
   const tags = ['Zero wait time', 'Painless & caring', 'Spotless clinic', 'Helpful reminders'];
+  const ctx = getReviewContext();
+
   return `
     <div class="view-container" style="background:#ffffff;">
       <div id="gSurface" class="g-surface">
@@ -1410,21 +1593,35 @@ function renderReview() {
           </div>
         </div>
 
+        <div class="g-reviewer-bar">
+          <span>Posting as <strong>${esc(ctx.name)}</strong></span>
+        </div>
         <div style="text-align:center;font-size:13px;font-weight:700;color:#334155;">How was your visit today?</div>
         <div class="star-picker">
           ${[1,2,3,4,5].map(n => `
-            <button class="star-btn ${n <= state.selectedStars ? 'lit' : ''}" onclick="state.selectedStars=${n};render()">★</button>
+            <button class="star-btn ${n <= state.selectedStars ? 'lit' : ''}" ${ctx.posted ? 'disabled' : ''} onclick="state.selectedStars=${n};render()">★</button>
           `).join('')}
         </div>
 
         <div class="chip-wrap">
           ${tags.map(t => `
-            <button class="g-chip ${state.selectedTags.includes(t) ? 'selected' : ''}" onclick="toggleTag('${t}')">${t}</button>
+            <button class="g-chip ${state.selectedTags.includes(t) ? 'selected' : ''}" ${ctx.posted ? 'disabled' : ''} onclick="toggleTag('${t}')">${t}</button>
           `).join('')}
         </div>
 
-        <textarea id="revNote" class="g-textarea" rows="2" placeholder="Optional quick note..."></textarea>
-        <button class="g-post" onclick="submitReview()">Post Google Review</button>
+        <textarea id="revNote" class="g-textarea" rows="2" ${ctx.posted ? 'disabled' : ''} placeholder="Optional quick note..."></textarea>
+
+        ${ctx.posted ? `
+          <button class="g-post posted" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Posted ✓
+          </button>
+          <div class="g-next-wrap">
+            <button class="g-next-btn" onclick="switchNextReviewer()">Preview as another patient →</button>
+          </div>
+        ` : `
+          <button class="g-post" onclick="submitReview()">Post Google Review</button>
+        `}
 
         ${state.reviews.slice(0, 3).map(r => `
           <div class="g-review-row">
