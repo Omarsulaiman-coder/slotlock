@@ -1,4 +1,4 @@
-const CACHE = 'app-cache-v5';
+const CACHE = 'app-cache-v6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
