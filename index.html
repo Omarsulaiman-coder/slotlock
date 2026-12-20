@@ -22,7 +22,7 @@
     --surface: rgba(14, 15, 21, 0.78);
     --surface-hover: rgba(23, 25, 34, 0.92);
     --surface-input: rgba(5, 5, 7, 0.72);
-    --nav-bg: rgba(5, 5, 7, 0.8);
+    --nav-bg: rgba(5, 5, 7, 0.82);
     --border: rgba(255, 255, 255, 0.085);
     --border-strong: rgba(255, 255, 255, 0.17);
     --rim: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -41,7 +41,7 @@
     --emerald: #10b981;
     --emerald-text: #34d399;
     --emerald-bg: rgba(16, 185, 129, 0.11);
-    --emerald-border: rgba(52, 211, 153, 0.32);
+    --emerald-border: rgba(52, 211, 153, 0.34);
     --gold-text: #facc15;
     --gold-bg: rgba(234, 179, 8, 0.1);
     --gold-border: rgba(234, 179, 8, 0.28);
@@ -56,7 +56,6 @@
     --spotlight: rgba(255, 255, 255, 0.06);
     --toast-bg: rgba(15, 16, 22, 0.94);
     --toast-text: #f5f5f7;
-    /* WhatsApp View Dark Tokens */
     --wa-header-bg: #152026;
     --wa-header-text: #f5f5f7;
     --wa-header-sub: #8696a0;
@@ -83,14 +82,13 @@
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Porcelain Clinical White Theme */
   [data-theme="light"] {
     --bg: #f6f6f3;
     --grid-line: rgba(11, 12, 14, 0.042);
     --surface: rgba(255, 255, 255, 0.9);
     --surface-hover: #ffffff;
     --surface-input: #f8f8f6;
-    --nav-bg: rgba(246, 246, 243, 0.86);
+    --nav-bg: rgba(246, 246, 243, 0.88);
     --border: rgba(15, 23, 42, 0.09);
     --border-strong: rgba(15, 23, 42, 0.19);
     --rim: inset 0 1px 0 rgba(255, 255, 255, 0.96);
@@ -109,7 +107,7 @@
     --emerald: #059669;
     --emerald-text: #047857;
     --emerald-bg: rgba(5, 150, 105, 0.09);
-    --emerald-border: rgba(5, 150, 105, 0.26);
+    --emerald-border: rgba(5, 150, 105, 0.28);
     --gold-text: #b45309;
     --gold-bg: rgba(217, 119, 6, 0.09);
     --gold-border: rgba(217, 119, 6, 0.26);
@@ -124,7 +122,6 @@
     --spotlight: rgba(15, 23, 42, 0.035);
     --toast-bg: #0b0c0e;
     --toast-text: #ffffff;
-    /* WhatsApp View Light Tokens */
     --wa-header-bg: #f6f6f6;
     --wa-header-text: #0b0c0e;
     --wa-header-sub: #667781;
@@ -160,7 +157,7 @@
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color 0.4s var(--ease), color 0.35s var(--ease);
   }
 
@@ -213,13 +210,12 @@
     flex-direction: column;
   }
 
-  /* Minimal Top Command Bar */
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 30;
-    padding: 13px 16px;
-    padding-top: max(13px, env(safe-area-inset-top));
+    z-index: 40;
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
     background: var(--nav-bg);
     backdrop-filter: blur(26px) saturate(160%);
     -webkit-backdrop-filter: blur(26px) saturate(160%);
@@ -232,11 +228,7 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; }
   .brand-mark {
     width: 32px;
     height: 32px;
@@ -263,7 +255,6 @@
     color: var(--text-soft);
   }
 
-  /* Center Navigation Tabs */
   .nav-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -358,24 +349,19 @@
   }
   .install-btn:hover { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
 
-  /* Main Full-Width Canvas */
   .main {
     flex: 1;
-    padding: 22px 16px max(80px, env(safe-area-inset-bottom));
+    padding: 18px 16px max(72px, env(safe-area-inset-bottom));
   }
 
-  /* Editorial Hero */
-  .hero-head {
-    margin-bottom: 24px;
-    animation: fadeUp 0.55s var(--ease) both;
-  }
+  .hero-head { margin-bottom: 18px; animation: fadeUp 0.55s var(--ease) both; }
   .hero-top-line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .kicker-pill {
     display: inline-flex;
@@ -425,12 +411,12 @@
 
   .hero-title {
     margin: 0;
-    font-size: clamp(28px, 4vw, 48px);
+    font-size: clamp(26px, 3.6vw, 42px);
     font-weight: 700;
     letter-spacing: -0.04em;
-    line-height: 1.03;
+    line-height: 1.04;
     color: var(--text);
-    max-width: 780px;
+    max-width: 760px;
   }
   .hero-title em {
     font-family: "Instrument Serif", Georgia, serif;
@@ -441,27 +427,26 @@
     letter-spacing: 0;
   }
   .hero-sub {
-    margin: 12px 0 0;
-    font-size: 14px;
+    margin: 10px 0 0;
+    font-size: 13.5px;
     color: var(--muted);
-    line-height: 1.55;
+    line-height: 1.5;
     max-width: 620px;
   }
 
-  /* Bento Telemetry */
   .bento-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .bento-card {
     position: relative;
     overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 18px 18px 16px;
+    border-radius: 18px;
+    padding: 15px 18px 14px;
     box-shadow: var(--rim), var(--shadow-card);
     transition: border-color 0.25s ease, transform 0.3s var(--ease), box-shadow 0.3s ease;
   }
@@ -482,7 +467,7 @@
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -502,7 +487,7 @@
   }
   .curr-pill:hover { background: var(--cta-bg); color: var(--cta-text); }
   .kpi-val {
-    font-size: clamp(22px, 2.6vw, 32px);
+    font-size: clamp(22px, 2.5vw, 30px);
     font-weight: 800;
     letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
@@ -514,20 +499,19 @@
   .kpi-val.emerald { color: var(--emerald-text); }
   .kpi-val.gold { color: var(--gold-text); }
   .kpi-unit { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; color: var(--muted); }
-  .kpi-bar { margin-top: 13px; height: 4px; border-radius: 99px; background: var(--seg-bg); overflow: hidden; }
+  .kpi-bar { margin-top: 11px; height: 4px; border-radius: 99px; background: var(--seg-bg); overflow: hidden; }
   .kpi-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--emerald), #34d399); transition: width 0.6s var(--ease); }
   .kpi-fill.gold { background: linear-gradient(90deg, #d97706, #facc15); }
 
-  /* Panels & Quick Entry */
   .panel {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 20px;
-    margin-bottom: 22px;
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
     box-shadow: var(--rim), var(--shadow-card);
   }
-  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
   .panel-label { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .panel-meta { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
 
@@ -554,7 +538,7 @@
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 12px;
-    padding: 11px 14px;
+    padding: 10px 13px;
     font-family: inherit;
     font-size: 13px;
     outline: none;
@@ -563,27 +547,27 @@
   .field::placeholder { color: var(--muted); opacity: 0.72; }
   .field:focus { border-color: var(--border-strong); box-shadow: 0 0 0 3px var(--spotlight); }
 
-  /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    border-radius: 12px;
-    padding: 10px 15px;
+    gap: 6px;
+    border-radius: 11px;
+    padding: 10px 14px;
     font-family: inherit;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: -0.01em;
     cursor: pointer;
     border: 1px solid transparent;
     transition: all 0.24s var(--ease);
+    white-space: nowrap;
   }
   .btn:active { transform: scale(0.985); }
   .btn-primary {
     width: 100%;
     margin-top: 11px;
-    padding: 12px 18px;
+    padding: 11px 18px;
     background: var(--cta-bg);
     color: var(--cta-text);
     font-weight: 700;
@@ -594,13 +578,18 @@
   .btn-emerald:hover { background: var(--emerald); border-color: var(--emerald); color: #ffffff; }
   .btn-gold { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-text); }
   .btn-gold:hover { background: #d97706; border-color: #d97706; color: #ffffff; }
-
-  /* Queue Cards Grid (1-col on 9:16 mobile, 3-col on 16:9 desktop) */
-  .queue-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .btn-muted {
+    background: var(--seg-bg);
+    border-color: var(--border);
+    color: var(--muted);
   }
+  .btn-muted:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .queue-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   .patient-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -614,9 +603,14 @@
     justify-content: space-between;
   }
   .patient-card:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--rim), var(--shadow-hover); }
-  .patient-card.selected { border-color: var(--emerald-border); box-shadow: var(--rim), 0 18px 40px -22px rgba(16, 185, 129, 0.34); }
+  .patient-card.is-confirmed {
+    border-color: var(--emerald-border);
+    box-shadow: var(--rim), 0 18px 40px -24px rgba(16, 185, 129, 0.3);
+  }
+  .patient-card.is-confirmed:hover { border-color: var(--emerald); }
+
   .p-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .p-id { display: flex; align-items: center; gap: 12px; }
+  .p-id { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
   .p-avatar {
     width: 40px;
     height: 40px;
@@ -630,8 +624,20 @@
     color: var(--text-soft);
     flex-shrink: 0;
   }
-  .p-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
-  .p-meta { margin-top: 3px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+  .p-info { min-width: 0; }
+  .p-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .p-meta {
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .p-slot { color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-visit { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   .status-pill {
     font-family: "JetBrains Mono", monospace;
     font-size: 9.5px;
@@ -642,6 +648,7 @@
     border-radius: 999px;
     border: 1px solid transparent;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .st-pending { background: var(--seg-bg); border-color: var(--border); color: var(--text-soft); }
   .st-reminded { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue-text); }
@@ -650,9 +657,8 @@
   .st-completed { background: var(--purple-bg); border-color: var(--purple-border); color: var(--purple-text); }
   .st-reviewed { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); font-weight: 700; }
   .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
-  .p-actions .btn { padding: 9px 10px; font-size: 11.5px; }
+  .p-actions .btn { padding: 8.5px 10px; font-size: 11.5px; }
 
-  /* Full-Width Dedicated Messages & Reviews Views */
   .view-container {
     max-width: 760px;
     margin: 0 auto;
@@ -767,7 +773,6 @@
   .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
   @keyframes bounceDot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
 
-  /* Google Review Screen */
   .g-surface { position: relative; background: #ffffff; color: #0b0c0e; padding: 24px 22px; overflow: hidden; }
   .g-header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #eef0f4; }
   .g-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #2563eb; }
@@ -792,7 +797,6 @@
   .spark { position: absolute; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 25; animation: sparkFly 0.85s var(--ease) forwards; }
   @keyframes sparkFly { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); } }
 
-  /* Toast */
   .toast {
     position: fixed;
     bottom: 22px;
@@ -819,13 +823,12 @@
   .toast-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; flex-shrink: 0; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* 16:9 Widescreen Desktop Enhancements */
   @media (min-width: 860px) {
-    .topbar { padding: 14px 36px; }
+    .topbar { padding: 12px 36px; }
     .nav-tabs { order: 0; width: auto; }
-    .main { padding: 34px 36px 72px; }
+    .main { padding: 22px 36px 48px; }
     .form-grid { grid-template-columns: 1.2fr 1fr 1fr 1.1fr auto; align-items: center; }
-    .btn-primary { width: auto; margin-top: 0; white-space: nowrap; padding: 11.5px 20px; }
+    .btn-primary { width: auto; margin-top: 0; white-space: nowrap; padding: 10.5px 20px; }
     .queue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   }
 </style>
@@ -987,7 +990,10 @@ function setTab(tab) {
   if (tab === 'wa') scrollChatBottom();
 }
 
-function selectPatient(id) { state.activePatientId = id; render(); }
+function openPatientThread(id) {
+  state.activePatientId = id;
+  setTab('wa');
+}
 
 function updateClinicName(val) {
   state.clinicName = val.trim() || 'Your Clinic';
@@ -1047,7 +1053,7 @@ function sendReminder(id, ev) {
   if (ev) ev.stopPropagation();
   const p = state.patients.find(x => x.id === id);
   if (!p) return;
-  p.status = 'reminded';
+  if (p.status === 'pending') p.status = 'reminded';
   state.activePatientId = id;
   if (!state.messages[id]) state.messages[id] = [];
   state.messages[id].push({
@@ -1071,7 +1077,7 @@ function sendReviewLink(id, ev) {
   if (ev) ev.stopPropagation();
   const p = state.patients.find(x => x.id === id);
   if (!p) return;
-  p.status = 'completed';
+  if (p.status !== 'reviewed') p.status = 'completed';
   state.activePatientId = id;
   if (!state.messages[id]) state.messages[id] = [];
   state.messages[id].push({
@@ -1193,6 +1199,38 @@ function formatSaved(slots) {
     : '$' + (slots * 120).toLocaleString('en-US');
 }
 
+function renderPatientButtons(p) {
+  const reminderSent = p.status !== 'pending';
+  const reviewSent = p.status === 'completed' || p.status === 'reviewed';
+
+  const remBtn = reminderSent
+    ? `<button class="btn btn-muted" onclick="sendReminder(${p.id}, event)" title="Send another reminder">
+         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+         Sent · Resend
+       </button>`
+    : `<button class="btn btn-emerald" onclick="sendReminder(${p.id}, event)">
+         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+         24h Reminder
+       </button>`;
+
+  const revBtn = p.status === 'reviewed'
+    ? `<button class="btn btn-muted" onclick="sendReviewLink(${p.id}, event)" title="Review already posted">
+         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+         Reviewed
+       </button>`
+    : reviewSent
+      ? `<button class="btn btn-muted" onclick="sendReviewLink(${p.id}, event)" title="Resend review link">
+           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+           Sent · Resend
+         </button>`
+      : `<button class="btn btn-gold" onclick="sendReviewLink(${p.id}, event)">
+           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+           Review Link
+         </button>`;
+
+  return remBtn + revBtn;
+}
+
 function renderDesk() {
   const total = state.patients.length || 1;
   const confirmed = state.patients.filter(p => ['confirmed','completed','reviewed'].includes(p.status)).length;
@@ -1266,30 +1304,29 @@ function renderDesk() {
     </div>
 
     <div class="queue-grid">
-      ${state.patients.map(p => `
-        <article class="patient-card ${p.id === state.activePatientId ? 'selected' : ''}" onclick="selectPatient(${p.id})">
-          <div class="p-row">
-            <div class="p-id">
-              <div class="p-avatar">${esc(initials(p.name))}</div>
-              <div>
-                <div class="p-name">${esc(p.name)}</div>
-                <div class="p-meta">${esc(p.slot)} · ${esc(p.visit)}</div>
+      ${state.patients.map(p => {
+        const confirmedStyle = (p.status === 'confirmed' || p.status === 'reviewed') ? 'is-confirmed' : '';
+        return `
+          <article class="patient-card ${confirmedStyle}" onclick="openPatientThread(${p.id})" title="Click card to open WhatsApp thread">
+            <div class="p-row">
+              <div class="p-id">
+                <div class="p-avatar">${esc(initials(p.name))}</div>
+                <div class="p-info">
+                  <div class="p-name">${esc(p.name)}</div>
+                  <div class="p-meta">
+                    <span class="p-slot">${esc(p.slot)}</span>
+                    <span class="p-visit">${esc(p.visit)}</span>
+                  </div>
+                </div>
               </div>
+              <span class="status-pill st-${p.status}">${p.status}</span>
             </div>
-            <span class="status-pill st-${p.status}">${p.status}</span>
-          </div>
-          <div class="p-actions">
-            <button class="btn btn-emerald" onclick="sendReminder(${p.id}, event)">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              24h Reminder
-            </button>
-            <button class="btn btn-gold" onclick="sendReviewLink(${p.id}, event)">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              Review Link
-            </button>
-          </div>
-        </article>
-      `).join('')}
+            <div class="p-actions">
+              ${renderPatientButtons(p)}
+            </div>
+          </article>
+        `;
+      }).join('')}
     </div>
   `;
 }
@@ -1313,7 +1350,7 @@ function renderWhatsApp() {
 
       <div class="wa-switcher">
         ${state.patients.map(p => `
-          <button class="wa-pill ${active && p.id === active.id ? 'active' : ''}" onclick="selectPatient(${p.id})">
+          <button class="wa-pill ${active && p.id === active.id ? 'active' : ''}" onclick="state.activePatientId=${p.id};render();scrollChatBottom()">
             ${esc(p.name)}
           </button>
         `).join('')}
