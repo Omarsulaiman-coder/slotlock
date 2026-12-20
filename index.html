@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>SlotLock — Automated Reminders & Reviews</title>
 <meta name="description" content="Automated 24-hour WhatsApp appointment reminders and 1-tap Google Reviews." />
-<meta id="themeColorMeta" name="theme-color" content="#050507" />
+<meta id="themeColorMeta" name="theme-color" content="#f6f6f3" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="SlotLock" />
@@ -1008,7 +1008,7 @@ const params = new URLSearchParams(window.location.search);
 const initialClinic = (params.get('clinic') || '').trim() || 'Apex Dental Studio';
 const savedTheme = (() => { try { return localStorage.getItem('app_theme_pref'); } catch { return null; } })();
 const urlTheme = params.get('theme');
-const initialTheme = (urlTheme === 'light' || urlTheme === 'dark') ? urlTheme : (savedTheme || 'dark');
+const initialTheme = (urlTheme === 'light' || urlTheme === 'dark') ? urlTheme : (savedTheme || 'light');
 
 const state = {
   theme: initialTheme,
